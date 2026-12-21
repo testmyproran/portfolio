@@ -1,0 +1,57 @@
+.hero { background: var(--indigo); color: var(--white); min-height: 100svh; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem var(--gutter); }
+.brand { font-size: 1.5rem; font-weight: 700; text-decoration: none; line-height: 1.6; }
+.top ul { display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+.top li a { text-decoration: none; padding: .6rem 0; display: inline-block; }
+.top li a:hover { text-decoration: underline; }
+
+.cloth { position: relative; flex: 1 1 auto; min-height: 17rem; }
+.cloth canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+
+.intro {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end; padding: clamp(1.75rem, 4vh, 3rem) var(--gutter) clamp(1.75rem, 5vh, 3.25rem);
+}
+.intro h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); font-stretch: 85%; letter-spacing: -.015em; }
+.intro p { max-width: 34rem; color: #d9dbf2; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.cloth-tools { position: absolute; right: var(--gutter); top: .25rem; display: flex; gap: .5rem; }
+.cloth-tools .btn { background: var(--indigo); font-size: 1rem; padding-inline: .85rem; }
+
+section { padding: clamp(4rem, 10vw, 8rem) var(--gutter); }
+section > h2, .measured h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-stretch: 85%; letter-spacing: -.015em; }
+.lede { max-width: 38rem; margin-top: 1rem; color: var(--soft); font-size: 1.25rem; }
+
+.project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 3rem); align-items: center; margin-top: clamp(3.5rem, 8vw, 7rem); }
+.project .shot { grid-column: span 8; display: block; border: 1px solid var(--line); background: var(--white); overflow: hidden; }
+.project .shot img { width: 100%; height: auto; transition: transform .4s ease; }
+.project .shot:hover img { transform: scale(1.015); }
+.project .text { grid-column: span 4; }
+.project:nth-of-type(even) .text { order: -1; }
+.project h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-stretch: 88%; }
+.project p { margin-top: .9rem; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.4rem; font-weight: 600; }
+.links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; }
+.links a:hover { color: var(--alta); }
+
+.measured { background: var(--marigold); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.measured p { margin-top: 1rem; max-width: 30rem; }
+.measured dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-top: 2px solid var(--indigo); }
+.measured dl > div:last-child { border-bottom: 2px solid var(--indigo); }
+.measured dd { font-size: clamp(1.7rem, 3.4vw, 2.8rem); font-weight: 700; font-stretch: 85%; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.practice .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.practice h3 { font-size: 1.5rem; }
+.practice .cols p { margin-top: .6rem; color: var(--soft); max-width: 34rem; }
+
+.contact { background: var(--indigo); color: var(--white); padding-bottom: 2rem; }
+.contact h2 { max-width: 13em; }
+.contact .lede { color: #d9dbf2; }
+.contact small { display: block; margin-top: clamp(3rem, 8vw, 6rem); font-size: 1rem; color: #b9bde6; }
+#hem { width: 100%; height: 104px; background: var(--indigo); }
+
+@media (max-width: 800px) {
+  .intro, .measured { grid-template-columns: minmax(0, 1fr); }
+  .project .shot, .project .text { grid-column: 1 / -1; }
+  .project:nth-of-type(even) .text { order: 0; }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loom by Nahin</title>
+  <meta name="description" content="Draw a motif on the left. The cloth on the right repeats it as you go.">
+  <meta name="theme-color" content="#16184a">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,arrow_forward,delete,download,ink_eraser,link,refresh,translate,undo&display=block">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <nav class="bar on-dark" aria-label="Site">
+    <a href="../index.html#work"><span class="icon" aria-hidden="true">arrow_back</span> Nahin’s work</a>
+    <a href="https://github.com/testmyproran/testmyproran.github.io/blob/main/js/loom.js">Code</a>
+  </nav>
+  <main>
+    <h1>Loom</h1>
+    <p>Draw a motif on the left. The cloth on the right repeats it as you go.</p>
+    <div class="tools">
+      <fieldset><legend>Yarn</legend><div class="row">
+        <button class="yarn" data-yarn="1" aria-pressed="false" aria-label="White" style="background:#f1f3f8"></button>
+        <button class="yarn" data-yarn="2" aria-pressed="true" aria-label="Gold" style="background:#ffb81c"></button>
+        <button class="yarn" data-yarn="3" aria-pressed="false" aria-label="Red" style="background:#ec2553"></button>
+        <button class="yarn" data-yarn="0" aria-pressed="false" aria-label="Eraser" style="background:#fff"><span class="icon" aria-hidden="true">ink_eraser</span></button>
+      </div></fieldset>
+      <fieldset><legend>Mirror</legend><div class="row">
+        <button class="btn" data-mirror="1" aria-pressed="false">Off</button>
+        <button class="btn" data-mirror="2" aria-pressed="false">Two sides</button>
+        <button class="btn" data-mirror="4" aria-pressed="true">Four sides</button>
+      </div></fieldset>
+      <fieldset><legend>Pattern</legend><div class="row">
+        <button class="btn" id="undo"><span class="icon" aria-hidden="true">undo</span>Undo</button>
+        <button class="btn" id="clear">Clear</button>
+        <button class="btn" id="reset"><span class="icon" aria-hidden="true">refresh</span>Example</button>
+        <button class="btn" id="save"><span class="icon" aria-hidden="true">download</span>Save image</button>
+      </div></fieldset>
+    </div>
+    <div class="split">
+      <canvas id="draft" tabindex="0" role="application" aria-label="Pattern grid, 32 by 32. Move with the arrow keys and press space to place yarn."></canvas>
+      <canvas id="repeat" role="img" aria-label="Your motif repeated three by three"></canvas>
+    </div>
+    <p class="note" style="margin-top:1rem">On a keyboard, move with the arrow keys and press space to draw. Your pattern is saved on this device.</p>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+  <script src="../js/weave.js"></script>
+  <script src="../js/loom.js"></script>
+</body>
+</html>

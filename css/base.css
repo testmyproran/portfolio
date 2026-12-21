@@ -1,0 +1,53 @@
+/* Shared tokens and elements, used by the home page and every project. */
+:root {
+  --indigo: #16184a;
+  --indigo-lift: #24276b;
+  --muslin: #f1f3f8;
+  --white: #fff;
+  --alta: #d3123f;      /* the red dye */
+  --marigold: #ffb81c;
+  --soft: #4d5080;
+  --line: #c9cde0;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--muslin); color: var(--indigo);
+  font: 400 1.125rem/1.55 "Anek Bangla", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+p { text-wrap: pretty; }
+h1, h2, h3 { line-height: 1.08; font-weight: 700; text-wrap: balance; }
+ul { list-style: none; }
+img, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--alta); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--marigold); }
+
+.icon {
+  font-family: "Material Symbols Rounded"; font-size: 1.35em; line-height: 1;
+  width: 1em; height: 1em; overflow: hidden; flex: none; white-space: nowrap;
+  font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .45rem 1.1rem; border: 2px solid var(--indigo);
+  border-radius: 4px; background: transparent; font-weight: 600; line-height: 1.2;
+  text-decoration: none; transition: background-color .15s, color .15s;
+}
+.btn:hover { background: var(--indigo); color: var(--white); }
+.btn.solid { background: var(--marigold); border-color: var(--marigold); color: var(--indigo); }
+.btn.solid:hover { background: var(--white); border-color: var(--white); }
+.on-dark .btn:not(.solid) { border-color: #8a8fd0; color: var(--white); }
+.on-dark .btn:not(.solid):hover { background: var(--white); color: var(--indigo); }
+.btn:disabled { opacity: .45; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--marigold); color: var(--indigo); padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
