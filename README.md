@@ -1,6 +1,6 @@
 # Nahin's portfolio
 
-The website of Nahin, senior web developer: https://testmyproran.github.io/
+The website of Nahin, senior web developer: https://testmyproran.github.io/portfolio/
 
 Built with plain HTML, CSS and JavaScript. Fonts and icons come from Google Fonts. There is nothing to install or build: open `index.html` in a browser.
 
